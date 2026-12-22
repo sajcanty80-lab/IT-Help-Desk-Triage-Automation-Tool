@@ -19,11 +19,11 @@ Line 1
 
 >> = pastes the text in the file that follows on the next empty line
 
-Echo Off = is a cmd prompt string that stops showing every command on the screen before running it
+Echo Off = a command that stops showing every command on the screen before it runs.
 
 @ = hides the following line from actually being printed into the file
 
-' ' = anything within the single quotes is actually cmd prompt language, not PowerShell, because Batch files run in cmd prompt
+' ' = anything within the single quotes is actually cmd prompt language, not PowerShell, because Batch files run in cmd prompt.
 
 Line 2
 ---
@@ -34,7 +34,7 @@ cd = change directory
 
 %~dp0 = is the folder where triage.bat itself is saved 
 
-" " = putting quotation marks around folder names is a safe habit I am adopting to allow for spaces in folder names
+" " = putting quotation marks around folder names is a safe habit I am adopting to allow for spaces in folder names.
 
 /d %~dp0 = together, this saves the report.txt wherever triage.bat is stored
 
@@ -54,7 +54,7 @@ mkdir = Make directory
 > = sends output somewhere
 
 nul = remove or trash
-Together, 2>nul means error messages are sent to the trash/removed.
+Together, 2>nul means error messages are sent to the trash (removed).
 
 This means that if you run this file twice and this folder already exists, it won't print an error or a subdirectory, because nothing is actually wrong.g
 
@@ -77,7 +77,7 @@ Skipped
 
 ---
 
-# Report header (lines 7-9)
+# Report header (lines 7- 9)
 
 Line 7
 ---
@@ -119,11 +119,11 @@ This is just a reminder in report.txt that the user must run this file as full a
 Line 12
 ---
 
-This is the first Accepted/Fail test
+This is the first Accepted/Fail test.
 
 ping  = sends a small message and waits for the answer as a test to see if the device being pinged is reachable or active 
 
--n 2 = sends only 2 messages; the normal is 4, but 2 gets the same outcome but faster
+-n 2 = sends only 2 messages; the normal is 4, but 2 gets the same outcome faster
 
 127.0.0.1 = the loopback address for the PC
 
@@ -144,7 +144,7 @@ echo Own Network Stack: Fail >> report.txt = writes fail in the report.txt
 Line 13
 ---
 
-192.168.1.1 = this is the IP address for the default gateway, usually the router, and a successful ping proves you have access to the router and internet access. 
+192.168.1.1 = the IP address of the default gateway the router); default gateway (successful ping to the router and you can reach access. 
 
 Uses the same pass/fail test language as in Line 12
 
@@ -160,7 +160,7 @@ Line 15
 
 -4 = this specifies only IPv4 addresses; it does not include TTL, and my code is reliant on the outcome including "TTL=". Considering IPv6 would not include TTL, it would be a false Fail, so Ispecified IPv44 only
 
-google.com = the website name that is meant to be resolved into its correct IP, showing correct DNS resolution, and is meant to be pinged proving that if the Outside IP fails to reach and so does this command, then it shows there is a problem with the internet, and if only the Outside IP works, it means that the internet is accessible, but DNS resolution failed
+google.com = the website name that is meant to be resolved into its correct IP, showing correct DNS resolution, and is meant to be pinged, proving that if the Outside IP fails to reach and so does this command, then it shows there is a problem with the internet, and if only the Outside IP works, it means that the internet is accessible, but DNS resolution failed
 
 Line 16
 ---
@@ -181,11 +181,11 @@ disk.txt = is the new file being introduced meant to hold the chkdsk outcome
 Line 18
 ---
 
-This uses the pass/fail language, but instead for the chkdsk outcome 
+This uses the pass/fail language, but instead for the chkdsk outcome.e 
 
 find "found no problem" disk.txt = looks for this exact text, in this exact file, and if it does not exist, it fails
 
-If a problem is found, back up the files, then run chkdsk C: /f; this repairs the files at the next restart
+If a problem is found, back up the files, then run chkdsk C: /f; this repairs the files at the next restart.t
 
 Line 19
 ---
@@ -194,7 +194,7 @@ sfc = this is a system file checker; it looks at the Windows files on the curren
 
 /verifyonly = ensures that it only checks and never actually repairs itself
 
-/scannow = is not used; however, it is /verifyonly's counterpart; it scans and repairs automatically; the reason it does not is that this file is simply meant to look and allow the help desk professionals to do their job 
+/scannow = is not used; however, it is /verifyonly's counterpart; it scans and repairs automatically; the reason it does not is that this file is meant to look and allow the help desk professionals to do their job 
 
 > = sending the output into a new, fresh file specifically for the outcome of sfc
 
@@ -203,17 +203,17 @@ sfc.txt = is the new file being introduced to hold the sfc outcome
 Line 20
 ---
 
-powershell = so this code is being made in PowerShell, but batch files run in Command Prompt, so it is being run in cmd prompt; the powershell command simply starts PowerShell to do a job 
+powershell = so this code is being made in PowerShell, but batch files run in Command Prompt, so it is being run in cmd prompt; the powershell command starts PowerShell to do a job 
 
 -c = this follows the PowerShell command by simply opening PowerShell, and whatever follows -c is meant to be run inside the double quotes, then close PowerShell
 
-Get-Content sfc.txt = asks, in PowerShell, to read the sfc.txt file
+Get-Content sfc.txt = asks PowerShell to read the sfc.txt file.
 
 -Encoding Unicode = it then asks PowerShell to read sfc.txt as Unicode, because sfc writes in Unicode 
 
 Then it's just the pass/fail language: once the specific line is found, then throw the found line out, and if accepted then && and if failed ||
 
-The reason it is run on PowerShell is because of the structure of Unicode; Unicode is run with spaces between the letters, and if read regularly on cmd prompt, the scan would have failed because of the spaces, so calling PowerShell to simply turn it back into normal text and find the string we need for a pass or fail is easier
+The reason it is run on PowerShell is because of the structure of Unicode; Unicode is run with spaces between the letters, and if read regularly on cmd prompt, the scan would have failed because of the spaces, so calling PowerShell to turn it back into normal text and find the string we need for a pass or fail is easier.
 
 Line 21 
 ---
@@ -227,19 +227,19 @@ Skipped
 Line 22
 ---
 
-hostname = prints the computer's name into the file 
+hostname = prints the computer's name to the file 
 
 Line 23
 ---
 
-whoami = prints the account running the script in the file
+whoami = prints the account running the script to the file
 
 /all = shows everything about it, not just the name, but also privileges, SID, and Group information
 
 Line 24
 ---
 
-Systeminfo = prints the computer system's information such as the Windows version and build
+Systeminfo = prints the computer system's information, such as the Windows version and build
 
 Line 25
 ---
@@ -289,7 +289,7 @@ findstr = this is a find string command and searches a specific text, in this sc
 
 /v = this flips the purpose of findstr to find the lines that don't contain the text mentioned, in this case "Progress:"
 
-So it finds the lines that don't say "Progress:", copies them, and pastes them into report.txt; this helps get rid of all the fluff in the disk.txt file that constantly says progress: 12000 of 4500000 the entire time
+So it finds the lines that don't say "Progress:", copies them, and pastes them into report.txt; this helps get rid of all the fluff in the disk.txt file that constantly says " Progress: 12000 of 4500000 the entire time.
 
 Line 31
 ---
@@ -305,12 +305,12 @@ Line 32
 
 del = delete files
 
-This deletes the disk.txt and the sfc.txt because they were only temporary files that were parsed, and their core outcome was removed and transferred to report.txt
+This deletes disk.txt and sfc.txt because they were only temporary files that were parsed, and their core outcome was removed and transferred to report.txt
 
 Line 33
 ---
 
-This is the final message that tells the user that the file is done and where to check report.txt in the %COMPUTERNAME% folder
+This is the final message that tells the user that the file is done and where to check report.txt in the %COMPUTERNAME% folder.r
 
 Line 34
 ---
@@ -318,3 +318,18 @@ Line 34
 pause = stops and shows "Press any key to continue..." 
 
 This prevents the file from closing immediately and allows the user to read the final message before clicking out.
+
+Line 35
+---
+
+Get-Content triage.bat = reads every line of the file, which is in UTF-16 format.
+
+() = reads the whole file into memory first 
+
+Set-Content triage.bat = writes the lines back to the same file, replacing the legacy version.n 
+
+-Encoding ascii = saves it as plain text, the format used for Command Prompt
+
+Overall, this allows Windows PowerShell 5.1 to save files as UTF-16 because of > and >>, which makes them unreadable in Command Prompt, so it converts them to plain text for Command Prompt.
+
+Reminder: this applies only to legacy PowerShell models; in PowerShell 7, for example, the file is already written correctly, so it just rewrites it—redundant, but it allows other legacy PowerShell models to run it as well. 
