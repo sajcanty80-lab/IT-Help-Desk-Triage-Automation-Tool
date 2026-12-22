@@ -32,3 +32,4 @@
 'del disk.txt sfc.txt' >> triage.bat
 'echo Done. Open report.txt in the %COMPUTERNAME% Folder.' >> triage.bat
 'pause' >> triage.bat
+(Get-Content triage.bat) | Set-Content triage.bat -Encoding ascii
